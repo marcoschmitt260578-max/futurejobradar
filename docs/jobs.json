@@ -2,8 +2,8 @@
  "meta": {
   "name": "Future Job Radar",
   "version": 1,
-  "lastScan": "2026-11-09",
-  "scanNumber": 11,
+  "lastScan": "2026-11-16",
+  "scanNumber": 12,
   "horizonYears": [
    2,
    10
@@ -24,7 +24,8 @@
      "companion-handover-specialist",
      "pre-fall-responder",
      "memory-cue-designer",
-     "gene-therapy-decade-guide"
+     "gene-therapy-decade-guide",
+     "care-home-time-designer"
     ]
    },
    {
@@ -54,7 +55,8 @@
      "arrival-choreographer",
      "empty-cab-inspector",
      "dwell-spot-broker",
-     "machine-road-language-designer"
+     "machine-road-language-designer",
+     "household-mobility-planner"
     ]
    },
    {
@@ -72,7 +74,8 @@
      "empty-cab-inspector",
      "robot-provenance-auditor",
      "spoil-matchmaker",
-     "orbital-assembly-rigger"
+     "orbital-assembly-rigger",
+     "orbital-fuel-custody-auditor"
     ]
    },
    {
@@ -172,7 +175,10 @@
      "tokenization-architect",
      "programmable-money-designer",
      "agent-reputation-underwriter",
-     "pre-owned-robot-appraiser"
+     "pre-owned-robot-appraiser",
+     "orbital-fuel-custody-auditor",
+     "phantom-load-verifier",
+     "household-mobility-planner"
     ]
    },
    {
@@ -198,7 +204,8 @@
      "parametric-insurance-designer",
      "agent-reputation-underwriter",
      "biological-age-auditor",
-     "robot-skill-examiner"
+     "robot-skill-examiner",
+     "household-mobility-planner"
     ]
    },
    {
@@ -256,7 +263,9 @@
      "rental-robot-reset-technician",
      "machine-road-language-designer",
      "orbital-assembly-rigger",
-     "plan-to-robot-translator"
+     "plan-to-robot-translator",
+     "orbital-fuel-custody-auditor",
+     "phantom-load-verifier"
     ]
    },
    {
@@ -288,7 +297,8 @@
      "society-simulation-analyst",
      "compute-commons-steward",
      "speaker-twin-director",
-     "bespoke-cure-producer"
+     "bespoke-cure-producer",
+     "care-home-time-designer"
     ]
    },
    {
@@ -323,7 +333,8 @@
      "pre-fall-responder",
      "memory-cue-designer",
      "gene-therapy-decade-guide",
-     "soil-memorial-steward"
+     "soil-memorial-steward",
+     "care-home-time-designer"
     ]
    },
    {
@@ -339,7 +350,8 @@
      "data-heat-matchmaker",
      "festival-power-conductor",
      "brownfield-power-scout",
-     "fusion-machine-fitter"
+     "fusion-machine-fitter",
+     "phantom-load-verifier"
     ]
    },
    {
@@ -377,7 +389,7 @@
     ]
    }
   ],
-  "cover": "rental-robot-reset-technician"
+  "cover": "orbital-fuel-custody-auditor"
  },
  "scans": [
   {
@@ -624,6 +636,20 @@
     "machine-road-language-designer",
     "orbital-assembly-rigger",
     "plan-to-robot-translator"
+   ],
+   "moved": []
+  },
+  {
+   "number": 12,
+   "date": "2026-11-16",
+   "headline": "SpaceX catches a ship back from orbit, and the next job is the person who counts the fuel",
+   "summary": "This week Starship was caught at its tower after 14 orbits, Tesla's Robotaxi went 24/7 in eight cities and opened Cybercab sales to select customers, and data-centre power requests far outran signed contracts. The focus universes are Asimov and Stephenson, with jobs in space, energy, care and mobility.",
+   "focus": "Isaac Asimov (Sally, Robbie, The Last Question) and Neal Stephenson (Seveneves)",
+   "newJobs": [
+    "orbital-fuel-custody-auditor",
+    "phantom-load-verifier",
+    "care-home-time-designer",
+    "household-mobility-planner"
    ],
    "moved": []
   }
@@ -8249,7 +8275,7 @@
     }
    ],
    "added": "2026-11-09",
-   "status": "new",
+   "status": "stable",
    "history": [
     {
      "date": "2026-11-09",
@@ -8315,7 +8341,7 @@
     }
    ],
    "added": "2026-11-09",
-   "status": "new",
+   "status": "stable",
    "history": [
     {
      "date": "2026-11-09",
@@ -8381,7 +8407,7 @@
     }
    ],
    "added": "2026-11-09",
-   "status": "new",
+   "status": "stable",
    "history": [
     {
      "date": "2026-11-09",
@@ -8441,11 +8467,257 @@
     }
    ],
    "added": "2026-11-09",
-   "status": "new",
+   "status": "stable",
    "history": [
     {
      "date": "2026-11-09",
      "horizon": 4
+    }
+   ]
+  },
+  {
+   "id": "orbital-fuel-custody-auditor",
+   "title": "Orbital Fuel Custody Auditor",
+   "sector": "space",
+   "horizon": 6,
+   "drivers": {
+    "ai": 0.3,
+    "robotics": 0.4,
+    "autonomy": 0.3,
+    "bio": 0.0,
+    "space": 1.0,
+    "energy": 0.3,
+    "quantum": 0.0,
+    "chain": 0.2
+   },
+   "trigger": "When tanker Starships start moving tonnes of cryogenic propellant between vehicles in orbit, someone must certify how much really changed hands.",
+   "what": "Independent auditor who verifies propellant transfers between tankers, depots and Moon-bound ships. Oil and gas call this custody transfer; in orbit it settles invoices, mission margins and insurance claims.",
+   "day": "She reads flow-meter and boil-off data from last night's tanker docking, reconciles it with both companies' logs, and signs the transfer certificate before the Moon ship's launch review.",
+   "skills": [
+    "Cryogenic measurement",
+    "Data reconciliation",
+    "Space contract literacy"
+   ],
+   "signals": [
+    {
+     "type": "engineer",
+     "who": "SpaceX · CBS News",
+     "claim": "SpaceX plans to begin orbital fuelling tests over the next several Super Heavy-Starship flights, after catching a Starship returning from orbit for the first time.",
+     "url": "https://www.cbsnews.com/news/spacex-catch-starship-rocket/"
+    },
+    {
+     "type": "analyst",
+     "who": "Newsweek",
+     "claim": "Before Moon missions SpaceX must demonstrate reliable recovery, repeatable orbital missions, docking and large-scale propellant transfer; under NASA's plan, tanker Starships would deliver fuel to an orbital depot.",
+     "url": "https://www.newsweek.com/what-elon-musks-spacex-starship-catch-means-for-moon-missions-12717074"
+    },
+    {
+     "type": "market",
+     "who": "Tech Times",
+     "claim": "On Flight 15, Ship 42 was caught at Starbase after 14 orbits, the first orbital upper stage to be caught.",
+     "url": "https://www.techtimes.com/articles/330764/20261115/spacex-starship-tower-catch-succeeds-after-14-orbits-booster-lost-fuel-shortfall.htm"
+    }
+   ],
+   "scifi": [
+    {
+     "title": "Seveneves",
+     "year": 2015,
+     "kind": "book",
+     "echo": "Neal Stephenson's orbital survivors live by tracking every kilo of reaction mass and water moved between craft."
+    }
+   ],
+   "added": "2026-11-16",
+   "status": "new",
+   "history": [
+    {
+     "date": "2026-11-16",
+     "horizon": 6
+    }
+   ]
+  },
+  {
+   "id": "phantom-load-verifier",
+   "title": "Phantom Load Verifier",
+   "sector": "energy",
+   "horizon": 3,
+   "drivers": {
+    "ai": 0.6,
+    "robotics": 0.0,
+    "autonomy": 0.0,
+    "bio": 0.0,
+    "space": 0.0,
+    "energy": 1.0,
+    "quantum": 0.0,
+    "chain": 0.1
+   },
+   "trigger": "When utilities receive far more data-centre power requests than will ever be built, someone must find out which ones are real.",
+   "what": "Independent checker who tests whether a proposed data centre has land, financing, chips and equipment orders behind its power request. Utilities and regulators use the verdicts to plan grids without overbuilding.",
+   "day": "He phones a turbine supplier, checks a developer's chip order against its megawatt request, and marks three of the day's five projects as 'real' in the utility's queue.",
+   "skills": [
+    "Project finance basics",
+    "Grid interconnection rules",
+    "Supply-chain detective work"
+   ],
+   "signals": [
+    {
+     "type": "analyst",
+     "who": "Latitude Media · Tech Times",
+     "claim": "Signed data-centre power contracts total about 120 GW against 537 GW of load reported by utilities, roughly 22 percent.",
+     "url": "https://www.techtimes.com/articles/330794/20261116/latitude-finds-data-center-power-contracts-cover-22-reported-load-utilities-seek-power-plants.htm"
+    },
+    {
+     "type": "analyst",
+     "who": "Howden · edie",
+     "claim": "Howden found US data-centre electricity demand has grown about 19 percent a year, against roughly 2 percent annual growth in grid capacity.",
+     "url": "https://edie.net/us-data-centre-demand-growing-ten-times-faster-than-grid-capacity-research-finds"
+    },
+    {
+     "type": "analyst",
+     "who": "BloombergNEF",
+     "claim": "BNEF expects data-centre electricity demand to almost quadruple to 2,354 terawatt-hours by 2035, about 7 percent of global consumption.",
+     "url": "https://about.bnef.com/insights/data-centers/data-center-power-demand-is-set-to-surge-raising-new-climate-challenges-bloombergnef/"
+    }
+   ],
+   "scifi": [
+    {
+     "title": "The Last Question",
+     "year": 1956,
+     "kind": "book",
+     "echo": "Asimov's story follows ever-larger computers whose hunger for energy shapes civilisation across eons."
+    }
+   ],
+   "added": "2026-11-16",
+   "status": "new",
+   "history": [
+    {
+     "date": "2026-11-16",
+     "horizon": 3
+    }
+   ]
+  },
+  {
+   "id": "care-home-time-designer",
+   "title": "Care Home Time Designer",
+   "sector": "care",
+   "horizon": 4,
+   "drivers": {
+    "ai": 0.5,
+    "robotics": 0.8,
+    "autonomy": 0.3,
+    "bio": 0.0,
+    "space": 0.0,
+    "energy": 0.0,
+    "quantum": 0.0,
+    "chain": 0.0
+   },
+   "trigger": "When robots take over laundry, meal clearing and transport in care homes, hours are freed and someone must decide what humans do with them.",
+   "what": "Care professional who redesigns shifts and daily rhythms so time saved by robots becomes more human contact: walks, cooking clubs, conversations. Measures whether residents and staff actually feel the difference.",
+   "day": "She sits with a ward team after lunch, maps the 90 minutes the laundry robots saved this week, and schedules them as a small cooking club and two long afternoon walks.",
+   "skills": [
+    "Care-ward workflow design",
+    "Resident-centred planning",
+    "Robot task mapping"
+   ],
+   "signals": [
+    {
+     "type": "strategist",
+     "who": "Sompo Holdings and NTT · NTT press release",
+     "claim": "On 11 November 2026 the companies agreed to study physical AI in Japanese nursing care, targeting cleaning, laundry, meals and transport first rather than direct physical care.",
+     "url": "https://group.ntt/en/newsrelease/2026/11/12/261112b.html"
+    },
+    {
+     "type": "analyst",
+     "who": "WHO figure · Essential Healthcare News",
+     "claim": "The WHO projects a global shortage of 4.5 million nurses and 310,000 midwives by 2030.",
+     "url": "https://www.essentialhealthcarenews.com/agp-article/935699627-nursing-robots-market-seen-reaching-3-64-billion-by-2030"
+    },
+    {
+     "type": "analyst",
+     "who": "RoboZaps industry blog",
+     "claim": "The blog argues robots can absorb the 25 to 30 percent of nursing time spent on logistics and routine tasks.",
+     "url": "https://blog.robozaps.com/b/humanoid-robots-in-healthcare"
+    }
+   ],
+   "scifi": [
+    {
+     "title": "Robbie",
+     "year": 1940,
+     "kind": "book",
+     "echo": "Asimov's robot nanny shows a family learning what a machine's help does to human closeness."
+    },
+    {
+     "title": "The Culture series (Iain M. Banks)",
+     "year": 1987,
+     "kind": "book",
+     "echo": "Where machines handle drudgery, people spend their time on what they choose to do."
+    }
+   ],
+   "added": "2026-11-16",
+   "status": "new",
+   "history": [
+    {
+     "date": "2026-11-16",
+     "horizon": 4
+    }
+   ]
+  },
+  {
+   "id": "household-mobility-planner",
+   "title": "Household Mobility Planner",
+   "sector": "mobility",
+   "horizon": 3,
+   "drivers": {
+    "ai": 0.6,
+    "robotics": 0.2,
+    "autonomy": 1.0,
+    "bio": 0.0,
+    "space": 0.0,
+    "energy": 0.2,
+    "quantum": 0.0,
+    "chain": 0.0
+   },
+   "trigger": "When a driverless car costs about as much as a small hatchback plus a yearly autonomy fee, families must choose between owning, sharing or simply riding.",
+   "what": "Adviser who compares owning a self-driving car, joining a fleet network or buying ride credits for a household's real life. Reads the fine print on subscriptions, geofences, insurance and what happens if payments stop.",
+   "day": "He meets a family of four, runs their school-run and weekend trips against three ownership models, and flags that one contract stops the car moving if the subscription lapses.",
+   "skills": [
+    "Household finance",
+    "Autonomy contract reading",
+    "Trip-pattern analysis"
+   ],
+   "signals": [
+    {
+     "type": "market",
+     "who": "Tesla · The National",
+     "claim": "Tesla invited select US customers to order a personal Cybercab at $29,990, delivery expected in December, with a $3,600 annual autonomy subscription; maintenance and insurance are excluded.",
+     "url": "https://www.thenationalnews.com/future/technology/2026/11/14/tesla-invites-select-customers-to-order-their-own-driverless-cybercab/"
+    },
+    {
+     "type": "market",
+     "who": "Teslarati",
+     "claim": "The Cybercab's contract terms limit where it can go, how it can be used, and whether it can move without an active paid subscription.",
+     "url": "https://www.teslarati.com/tesla-overtakes-waymo-texas-robotaxi-fleet-performs-shock-flip/"
+    },
+    {
+     "type": "analyst",
+     "who": "ARK Invest, Cathie Wood · Benzinga",
+     "claim": "Wood called robotaxis a $10 trillion opportunity expected to arrive even sooner than the $26 trillion humanoid robot market.",
+     "url": "https://www.benzinga.com/markets/tech/26/11/63136167/cathie-wood-calls-humanoid-robots-a-26-trillion-opportunity-over-the-next-15-years-embodied-ai-could-eventually-equal-20-of-global-gdp"
+    }
+   ],
+   "scifi": [
+    {
+     "title": "Sally",
+     "year": 1953,
+     "kind": "book",
+     "echo": "Asimov's cars with minds of their own turn their owner from driver into caretaker."
+    }
+   ],
+   "added": "2026-11-16",
+   "status": "new",
+   "history": [
+    {
+     "date": "2026-11-16",
+     "horizon": 3
     }
    ]
   }
