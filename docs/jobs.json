@@ -2,8 +2,8 @@
  "meta": {
   "name": "Future Job Radar",
   "version": 1,
-  "lastScan": "2026-11-16",
-  "scanNumber": 12,
+  "lastScan": "2026-11-23",
+  "scanNumber": 13,
   "horizonYears": [
    2,
    10
@@ -56,7 +56,8 @@
      "empty-cab-inspector",
      "dwell-spot-broker",
      "machine-road-language-designer",
-     "household-mobility-planner"
+     "household-mobility-planner",
+     "work-zone-handshake-officer"
     ]
    },
    {
@@ -75,7 +76,8 @@
      "robot-provenance-auditor",
      "spoil-matchmaker",
      "orbital-assembly-rigger",
-     "orbital-fuel-custody-auditor"
+     "orbital-fuel-custody-auditor",
+     "heat-shield-tile-surgeon"
     ]
    },
    {
@@ -121,7 +123,8 @@
      "event-memory-curator",
      "orbital-incentive-producer",
      "robot-sports-event-producer",
-     "practice-home-set-dresser"
+     "practice-home-set-dresser",
+     "off-record-room-host"
     ]
    },
    {
@@ -163,7 +166,8 @@
      "atmospheric-water-farmer",
      "wild-strip-ecologist",
      "per-tree-orchardist",
-     "farm-craft-archivist"
+     "farm-craft-archivist",
+     "cleared-field-agronomist"
     ]
    },
    {
@@ -193,7 +197,8 @@
      "orbital-dark-sky-mediator",
      "digital-persona-rights-manager",
      "robot-provenance-auditor",
-     "compute-treaty-inspector"
+     "compute-treaty-inspector",
+     "off-record-room-host"
     ]
    },
    {
@@ -265,7 +270,10 @@
      "orbital-assembly-rigger",
      "plan-to-robot-translator",
      "orbital-fuel-custody-auditor",
-     "phantom-load-verifier"
+     "phantom-load-verifier",
+     "fusion-fuel-steward",
+     "heat-shield-tile-surgeon",
+     "cleared-field-agronomist"
     ]
    },
    {
@@ -283,7 +291,8 @@
      "spoil-matchmaker",
      "fusion-machine-fitter",
      "orbital-assembly-rigger",
-     "plan-to-robot-translator"
+     "plan-to-robot-translator",
+     "work-zone-handshake-officer"
     ]
    },
    {
@@ -298,7 +307,8 @@
      "compute-commons-steward",
      "speaker-twin-director",
      "bespoke-cure-producer",
-     "care-home-time-designer"
+     "care-home-time-designer",
+     "off-record-room-host"
     ]
    },
    {
@@ -351,7 +361,8 @@
      "festival-power-conductor",
      "brownfield-power-scout",
      "fusion-machine-fitter",
-     "phantom-load-verifier"
+     "phantom-load-verifier",
+     "fusion-fuel-steward"
     ]
    },
    {
@@ -389,7 +400,7 @@
     ]
    }
   ],
-  "cover": "orbital-fuel-custody-auditor"
+  "cover": "work-zone-handshake-officer"
  },
  "scans": [
   {
@@ -652,6 +663,27 @@
     "household-mobility-planner"
    ],
    "moved": []
+  },
+  {
+   "number": 13,
+   "date": "2026-11-23",
+   "headline": "Waymo's freeway pause shows roadworks crews now need a human who confirms every machine got the message",
+   "summary": "This week robotaxis hit a wall at freeway construction zones, Starship's first ship catch put turnaround time on the agenda, and AI note-taker lawsuits made private meetings a product problem. Andor's checkpoints and compartmented rebel cells, and the Three-Body Wallfacers who keep plans in their own heads, supplied the lenses.",
+   "focus": "Andor; The Three-Body Problem (with side echoes from Star Trek: Starfleet Academy and Foundation)",
+   "newJobs": [
+    "work-zone-handshake-officer",
+    "fusion-fuel-steward",
+    "heat-shield-tile-surgeon",
+    "cleared-field-agronomist",
+    "off-record-room-host"
+   ],
+   "moved": [
+    {
+     "id": "autonomous-corridor-conductor",
+     "from": 4,
+     "to": 5
+    }
+   ]
   }
  ],
  "jobs": [
@@ -1027,7 +1059,7 @@
    "id": "autonomous-corridor-conductor",
    "title": "Autonomous Corridor Conductor",
    "sector": "mobility",
-   "horizon": 4,
+   "horizon": 5,
    "drivers": {
     "ai": 0.2,
     "robotics": 0,
@@ -1069,6 +1101,12 @@
      "who": "WFIN / Fox Technology News · Kodiak safety case",
      "claim": "Kodiak said 96% of the evidence for its long-haul safety case was complete at the end of September, up from 93%, and expects driverless launch by the end of 2026.",
      "url": "https://wfin.com/fox-technology-news/ikea-turns-to-driverless-semis-with-nobody-in-the-cab"
+    },
+    {
+     "type": "market",
+     "who": "Reuters via MarketScreener",
+     "claim": "California's DMV barred Waymo from state freeways after robotaxis repeatedly entered active construction zones, and Waymo paused freeway rides across US markets while it fixes the issue.",
+     "url": "https://www.marketscreener.com/news/waymo-recalls-self-driving-cars-over-closed-freeway-lanes-manual-traffic-control-ce785ed3dd8ef120"
     }
    ],
    "scifi": [
@@ -1089,6 +1127,10 @@
     {
      "date": "2026-10-12",
      "horizon": 4
+    },
+    {
+     "date": "2026-11-23",
+     "horizon": 5
     }
    ]
   },
@@ -8527,7 +8569,7 @@
     }
    ],
    "added": "2026-11-16",
-   "status": "new",
+   "status": "stable",
    "history": [
     {
      "date": "2026-11-16",
@@ -8587,7 +8629,7 @@
     }
    ],
    "added": "2026-11-16",
-   "status": "new",
+   "status": "stable",
    "history": [
     {
      "date": "2026-11-16",
@@ -8653,7 +8695,7 @@
     }
    ],
    "added": "2026-11-16",
-   "status": "new",
+   "status": "stable",
    "history": [
     {
      "date": "2026-11-16",
@@ -8713,10 +8755,340 @@
     }
    ],
    "added": "2026-11-16",
-   "status": "new",
+   "status": "stable",
    "history": [
     {
      "date": "2026-11-16",
+     "horizon": 3
+    }
+   ]
+  },
+  {
+   "id": "work-zone-handshake-officer",
+   "title": "Work-Zone Handshake Officer",
+   "sector": "mobility",
+   "horizon": 3,
+   "drivers": {
+    "ai": 0.4,
+    "robotics": 0.1,
+    "autonomy": 1.0,
+    "bio": 0.0,
+    "space": 0.0,
+    "energy": 0.0,
+    "quantum": 0.0,
+    "chain": 0.1
+   },
+   "trigger": "When driverless fleets share the road with temporary lane closures, roadworks crews need proof that every fleet has registered the closure before anyone steps onto the asphalt.",
+   "what": "Files each closure with every robotaxi and truck fleet, waits for machine acknowledgements, and checks the zone on site with a certified test vehicle. Also covers the messy human layer: hand signals from officers and flaggers.",
+   "day": "At 5 a.m. she files tonight's lane closure with six fleets, sees five confirmations, drives a test robotaxi past the cones, and holds the crew back until the sixth fleet answers.",
+   "skills": [
+    "Traffic control practice",
+    "Fleet-operator liaison",
+    "Reading robot behaviour logs"
+   ],
+   "signals": [
+    {
+     "type": "market",
+     "who": "Reuters via MarketScreener",
+     "claim": "California's DMV barred Waymo from state freeways after a series of incidents in which its robotaxis entered active construction zones; Waymo also issued two recalls.",
+     "url": "https://www.marketscreener.com/news/waymo-recalls-self-driving-cars-over-closed-freeway-lanes-manual-traffic-control-ce785ed3dd8ef120"
+    },
+    {
+     "type": "market",
+     "who": "Waymo filings · MLQ.ai summary of Reuters",
+     "claim": "Waymo filed two NHTSA recalls on Nov. 19, one for closed freeway lanes and one for intersections where police or emergency workers direct traffic by hand.",
+     "url": "https://mlq.ai/news/waymo-files-two-recalls-over-closed-freeway-lanes-and-police-hand-signals-at-intersections/"
+    },
+    {
+     "type": "market",
+     "who": "The Charge Port · robotaxi tracker",
+     "claim": "Waymo runs driverless public rides in 15 US metros with roughly 4,000 vehicles and more than 500,000 paid rides a week.",
+     "url": "https://thechargeport.com/robotaxi-tracker"
+    }
+   ],
+   "scifi": [
+    {
+     "title": "Andor",
+     "year": 2022,
+     "kind": "series",
+     "echo": "Imperial checkpoints show how a gate runs on permits and a guard's gesture, and what happens when the passing traffic cannot read them."
+    },
+    {
+     "title": "The Fifth Element",
+     "year": 1997,
+     "kind": "film",
+     "echo": "Dense flying-taxi lanes are policed by people who must keep thousands of vehicles moving through closures and incidents."
+    }
+   ],
+   "added": "2026-11-23",
+   "status": "new",
+   "history": [
+    {
+     "date": "2026-11-23",
+     "horizon": 3
+    }
+   ]
+  },
+  {
+   "id": "fusion-fuel-steward",
+   "title": "Fusion Fuel Steward",
+   "sector": "energy",
+   "horizon": 6,
+   "drivers": {
+    "ai": 0.3,
+    "robotics": 0.3,
+    "autonomy": 0.0,
+    "bio": 0.0,
+    "space": 0.1,
+    "energy": 1.0,
+    "quantum": 0.0,
+    "chain": 0.2
+   },
+   "trigger": "When private fusion sites start handling tritium under their own licences, every gram needs a keeper who accounts for it from delivery to burn-up and recycling.",
+   "what": "Tracks tritium and other fusion fuel through storage, plasma cycles and recovery, and keeps the licence paperwork aligned with what the plant actually does. A bridge between plant operators and regulators.",
+   "day": "She reconciles last night's fuel-cycle log with the on-site inventory, signs off a recovery run, and prepares the numbers for the quarterly licence review.",
+   "skills": [
+    "Radiological accounting",
+    "Fusion fuel-cycle basics",
+    "Regulatory reporting"
+   ],
+   "signals": [
+    {
+     "type": "market",
+     "who": "The Fusion Report · Nov 20, 2026",
+     "claim": "Pacific Fusion received New Mexico's first radioactive materials licence for a private fusion company, enabling research toward its goal of net facility gain by 2030.",
+     "url": "https://thefusionreport.substack.com/p/this-weeks-fusion-news-november-20"
+    },
+    {
+     "type": "analyst",
+     "who": "IAEA · World Fusion Outlook 2026 via ANS",
+     "claim": "Operating, under-construction or planned fusion facilities worldwide grew from 134 in 2022 to 174 in 2026, with a global fusion supply chain emerging.",
+     "url": "https://www.ans.org/news/2026-11-13/article-8577/iaea-publishes-2026-world-fusion-outlook/"
+    },
+    {
+     "type": "analyst",
+     "who": "Fusion Industry Association · IAEA outlook",
+     "claim": "Private fusion companies raised a record $4.5 billion in the 12 months to July 2026, taking cumulative funding since 2021 above $14 billion.",
+     "url": "https://www.fusionindustryassociation.org/iaea-releases-2026-world-fusion-outlook/"
+    }
+   ],
+   "scifi": [
+    {
+     "title": "The Expanse",
+     "year": 2015,
+     "kind": "series",
+     "echo": "Ships live on fusion torches, and the engineers who feed and certify them decide whether a crew gets home."
+    },
+    {
+     "title": "Foundation",
+     "year": 1951,
+     "kind": "book",
+     "echo": "Asimov's technicians tend atomic machinery that most people only treat as ritual, a reminder that someone must truly own the fuel."
+    }
+   ],
+   "added": "2026-11-23",
+   "status": "new",
+   "history": [
+    {
+     "date": "2026-11-23",
+     "horizon": 6
+    }
+   ]
+  },
+  {
+   "id": "heat-shield-tile-surgeon",
+   "title": "Heat-Shield Tile Surgeon",
+   "sector": "space",
+   "horizon": 4,
+   "drivers": {
+    "ai": 0.3,
+    "robotics": 0.5,
+    "autonomy": 0.2,
+    "bio": 0.0,
+    "space": 1.0,
+    "energy": 0.0,
+    "quantum": 0.0,
+    "chain": 0.0
+   },
+   "trigger": "When a caught starship is meant to fly again within days, someone must decide tile by tile whether its skin is fit for another re-entry.",
+   "what": "Reads robot scans of a returned ship's heat shield, repairs or replaces tiles, and signs the airworthiness call. Like airline line maintenance, but for re-entry.",
+   "day": "Ship lands on the tower at dawn; by noon she has reviewed 3,000 scan frames, swapped 14 tiles with a repair robot, and cleared the ship for the next slot.",
+   "skills": [
+    "Thermal-protection materials",
+    "Inspection-data review",
+    "Robot-assisted repair"
+   ],
+   "signals": [
+    {
+     "type": "engineer",
+     "who": "Aviation Week",
+     "claim": "SpaceX returned an orbital Starship upper stage to its launch tower for the first time on Nov. 14, concluding the program's 15th flight test.",
+     "url": "https://aviationweek.com/space/operations-safety/starship-flight-15-ends-first-ship-tower-catch"
+    },
+    {
+     "type": "technologist",
+     "who": "Teslarati",
+     "claim": "Ship 42 spent roughly 22.5 hours in orbit before being caught, and SpaceX has never reflown a Starship upper stage.",
+     "url": "https://www.teslarati.com/spacex-catches-starship-first/"
+    },
+    {
+     "type": "technologist",
+     "who": "TechCrunch · Google orbital compute",
+     "claim": "Google thinks Starship has to launch about 1,800 times before space data centres can get off the ground.",
+     "url": "https://techcrunch.com/2026/10/01/google-thinks-spacexs-starship-has-to-launch-1600-times-before-space-data-centers-get-off-the-ground/"
+    }
+   ],
+   "scifi": [
+    {
+     "title": "Star Trek III: The Search for Spock",
+     "year": 1984,
+     "kind": "film",
+     "echo": "Spacedock shows a starship refit as skilled hands-on work done between voyages."
+    },
+    {
+     "title": "Star Trek: Starfleet Academy",
+     "year": 2026,
+     "kind": "series",
+     "echo": "Cadets train aboard a working ship, the USS Athena, which implies crews who keep its hull flight-ready."
+    }
+   ],
+   "added": "2026-11-23",
+   "status": "new",
+   "history": [
+    {
+     "date": "2026-11-23",
+     "horizon": 4
+    }
+   ]
+  },
+  {
+   "id": "cleared-field-agronomist",
+   "title": "Cleared-Field Agronomist",
+   "sector": "food",
+   "horizon": 5,
+   "drivers": {
+    "ai": 0.3,
+    "robotics": 0.7,
+    "autonomy": 0.5,
+    "bio": 0.3,
+    "space": 0.0,
+    "energy": 0.0,
+    "quantum": 0.0,
+    "chain": 0.0
+   },
+   "trigger": "When robots and drones clear mines from farmland faster than before, the next bottleneck is getting a cleared field back into production.",
+   "what": "Takes over a field the moment it is declared clear: tests soil, re-maps boundaries and drainage, plans the first crop rotation and handles the paperwork that lets a farmer trust the land again.",
+   "day": "He walks a freshly cleared 40-hectare plot with a drone survey on his tablet, marks two wet corners for drainage, and agrees the first wheat plan with the farmer's family.",
+   "skills": [
+    "Soil science",
+    "Drone and survey data",
+    "Farmer trust and mediation"
+   ],
+   "signals": [
+    {
+     "type": "technologist",
+     "who": "Skylark Labs · Breaking Defense via QUE.com",
+     "claim": "On Nov. 20 Skylark Labs demonstrated a humanoid that searches suspected explosive ground with a handheld metal detector under human supervision.",
+     "url": "https://que.com/humanoid-robots-just-left-the-factory-floor-and-headed-for-the-battlefield/"
+    },
+    {
+     "type": "market",
+     "who": "Cabinet of Ministers of Ukraine",
+     "claim": "Ukraine's budget-funded programme completed its first 100 farmland demining contracts, returning 16.4 thousand hectares of farmland to use.",
+     "url": "https://www.kmu.gov.ua/en/news/koshtom-biudzhetu-zavershena-persha-sotnia-dohovoriv-na-rozminuvannia-ahrozemel"
+    },
+    {
+     "type": "analyst",
+     "who": "Euromaidan Press · Ukraine Defence Ministry",
+     "claim": "Ukraine has identified approximately 460,000 hectares of its territory that require mine clearance.",
+     "url": "https://euromaidanpress.com/2026/06/10/ukraine-has-460000-hectares-of-mined-land-its-newest-sapper-robot-switches-between-demining-and-logistics-on-same-chassis/"
+    }
+   ],
+   "scifi": [
+    {
+     "title": "Green Mars",
+     "year": 1993,
+     "kind": "book",
+     "echo": "Barren ground is slowly turned into living land by people who plan the soil, water and first plants."
+    },
+    {
+     "title": "WALL-E",
+     "year": 2008,
+     "kind": "film",
+     "echo": "The hopeful moment is a first plant in cleared ground, which someone then has to tend."
+    }
+   ],
+   "added": "2026-11-23",
+   "status": "new",
+   "history": [
+    {
+     "date": "2026-11-23",
+     "horizon": 5
+    }
+   ]
+  },
+  {
+   "id": "off-record-room-host",
+   "title": "Off-Record Room Host",
+   "sector": "ai",
+   "horizon": 3,
+   "drivers": {
+    "ai": 1.0,
+    "robotics": 0.0,
+    "autonomy": 0.2,
+    "bio": 0.0,
+    "space": 0.0,
+    "energy": 0.0,
+    "quantum": 0.0,
+    "chain": 0.1
+   },
+   "trigger": "When AI note-takers sit in every call and can create legal evidence, boards and negotiators need rooms where nothing is recorded and everyone can prove it.",
+   "what": "Runs sensitive meetings (mergers, board talks, legal strategy) in verified no-recording spaces, checks devices and agents at the door, and produces human-reviewed minutes. Sells trust, not technology.",
+   "day": "Before a merger talk she sweeps the room for bots and recorders, asks each guest's agent to stand down, and writes the two-page human minute everyone signs.",
+   "skills": [
+    "Privacy and consent law basics",
+    "Meeting facilitation",
+    "Device and agent checks"
+   ],
+   "signals": [
+    {
+     "type": "analyst",
+     "who": "Laxis · Industry Insight, Nov 10, 2026",
+     "claim": "Granola faces a proposed class action filed July 30, 2026 alleging it recorded meetings without participants' consent and trained AI models on content by default; the claims are unproven.",
+     "url": "https://www.laxis.com/blog/ai-notetakers-in-court-granola-otter-lawsuits/"
+    },
+    {
+     "type": "analyst",
+     "who": "ISBA Mutual · legal liability note",
+     "claim": "In August 2026 a federal judge largely allowed the class action against Otter.ai to move forward, though no court has yet found Otter violated the law.",
+     "url": "https://www.isbamutual.com/liability-minute/ai-notetaking-privacy-claims-survive-otterai-lawsuit"
+    },
+    {
+     "type": "analyst",
+     "who": "EventPlanner.net",
+     "claim": "Event organisers are advised to set a recording policy for AI note-takers before the doors open, because several tools train on customer audio by default.",
+     "url": "https://www.eventplanner.net/news/11245_ai-notetakers-in-your-room-the-recording-policy-you-need-before-the-doors-open.html"
+    }
+   ],
+   "scifi": [
+    {
+     "title": "The Three-Body Problem",
+     "year": 2008,
+     "kind": "book",
+     "echo": "Wallfacers must keep their real plans inside their own heads because everything spoken aloud is overheard."
+    },
+    {
+     "title": "Andor",
+     "year": 2022,
+     "kind": "series",
+     "echo": "Rebel cells work on strict need-to-know so that a listening Empire never gets the whole picture."
+    }
+   ],
+   "added": "2026-11-23",
+   "status": "new",
+   "history": [
+    {
+     "date": "2026-11-23",
      "horizon": 3
     }
    ]
