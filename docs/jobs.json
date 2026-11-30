@@ -2,8 +2,8 @@
  "meta": {
   "name": "Future Job Radar",
   "version": 1,
-  "lastScan": "2026-11-23",
-  "scanNumber": 13,
+  "lastScan": "2026-11-30",
+  "scanNumber": 14,
   "horizonYears": [
    2,
    10
@@ -57,7 +57,8 @@
      "dwell-spot-broker",
      "machine-road-language-designer",
      "household-mobility-planner",
-     "work-zone-handshake-officer"
+     "work-zone-handshake-officer",
+     "robotaxi-storm-caller"
     ]
    },
    {
@@ -77,7 +78,8 @@
      "spoil-matchmaker",
      "orbital-assembly-rigger",
      "orbital-fuel-custody-auditor",
-     "heat-shield-tile-surgeon"
+     "heat-shield-tile-surgeon",
+     "robotaxi-storm-caller"
     ]
    },
    {
@@ -198,7 +200,8 @@
      "digital-persona-rights-manager",
      "robot-provenance-auditor",
      "compute-treaty-inspector",
-     "off-record-room-host"
+     "off-record-room-host",
+     "agent-memory-steward"
     ]
    },
    {
@@ -242,7 +245,9 @@
      "post-quantum-migrator",
      "rogue-agent-investigator",
      "holodeck-architect",
-     "personal-show-layer-designer"
+     "personal-show-layer-designer",
+     "orbital-workload-dispatcher",
+     "agent-memory-steward"
     ]
    },
    {
@@ -273,7 +278,9 @@
      "phantom-load-verifier",
      "fusion-fuel-steward",
      "heat-shield-tile-surgeon",
-     "cleared-field-agronomist"
+     "cleared-field-agronomist",
+     "orbital-workload-dispatcher",
+     "robot-site-induction-officer"
     ]
    },
    {
@@ -292,7 +299,8 @@
      "fusion-machine-fitter",
      "orbital-assembly-rigger",
      "plan-to-robot-translator",
-     "work-zone-handshake-officer"
+     "work-zone-handshake-officer",
+     "robot-site-induction-officer"
     ]
    },
    {
@@ -400,7 +408,7 @@
     ]
    }
   ],
-  "cover": "work-zone-handshake-officer"
+  "cover": "orbital-workload-dispatcher"
  },
  "scans": [
   {
@@ -682,6 +690,26 @@
      "id": "autonomous-corridor-conductor",
      "from": 4,
      "to": 5
+    }
+   ]
+  },
+  {
+   "number": 14,
+   "date": "2026-11-30",
+   "headline": "A million orbital data centres cleared for launch, and someone has to schedule them",
+   "summary": "This week the FCC approved SpaceX's Starmind plan for up to 1 million orbital compute satellites, Tesla's Optimus entered early production, and Waymo paused freeway rides again. The focus universes are Severance, for what an AI agent should remember or forget, and The Three-Body Problem, which already names a real orbital computing constellation.",
+   "focus": "Severance (2022) and The Three-Body Problem (2008), with Murderbot, Blade Runner and Dune as supporting echoes",
+   "newJobs": [
+    "orbital-workload-dispatcher",
+    "agent-memory-steward",
+    "robotaxi-storm-caller",
+    "robot-site-induction-officer"
+   ],
+   "moved": [
+    {
+     "id": "autonomous-corridor-conductor",
+     "from": 5,
+     "to": 6
     }
    ]
   }
@@ -1059,7 +1087,7 @@
    "id": "autonomous-corridor-conductor",
    "title": "Autonomous Corridor Conductor",
    "sector": "mobility",
-   "horizon": 5,
+   "horizon": 6,
    "drivers": {
     "ai": 0.2,
     "robotics": 0,
@@ -1107,6 +1135,12 @@
      "who": "Reuters via MarketScreener",
      "claim": "California's DMV barred Waymo from state freeways after robotaxis repeatedly entered active construction zones, and Waymo paused freeway rides across US markets while it fixes the issue.",
      "url": "https://www.marketscreener.com/news/waymo-recalls-self-driving-cars-over-closed-freeway-lanes-manual-traffic-control-ce785ed3dd8ef120"
+    },
+    {
+     "type": "market",
+     "who": "California DMV / Waymo · TechCrunch",
+     "claim": "California's DMV barred Waymo's driverless cars from state freeways on November 11 after construction-zone incursions, and Waymo paused freeway rides in all markets.",
+     "url": "https://techcrunch.com/2026/11/17/waymo-suspends-freeway-rides-nationwide-after-california-dmv-order/"
     }
    ],
    "scifi": [
@@ -1131,6 +1165,10 @@
     {
      "date": "2026-11-23",
      "horizon": 5
+    },
+    {
+     "date": "2026-11-30",
+     "horizon": 6
     }
    ]
   },
@@ -8821,7 +8859,7 @@
     }
    ],
    "added": "2026-11-23",
-   "status": "new",
+   "status": "stable",
    "history": [
     {
      "date": "2026-11-23",
@@ -8887,7 +8925,7 @@
     }
    ],
    "added": "2026-11-23",
-   "status": "new",
+   "status": "stable",
    "history": [
     {
      "date": "2026-11-23",
@@ -8953,7 +8991,7 @@
     }
    ],
    "added": "2026-11-23",
-   "status": "new",
+   "status": "stable",
    "history": [
     {
      "date": "2026-11-23",
@@ -9019,7 +9057,7 @@
     }
    ],
    "added": "2026-11-23",
-   "status": "new",
+   "status": "stable",
    "history": [
     {
      "date": "2026-11-23",
@@ -9085,11 +9123,275 @@
     }
    ],
    "added": "2026-11-23",
-   "status": "new",
+   "status": "stable",
    "history": [
     {
      "date": "2026-11-23",
      "horizon": 3
+    }
+   ]
+  },
+  {
+   "id": "orbital-workload-dispatcher",
+   "title": "Orbital Workload Dispatcher",
+   "sector": "space",
+   "horizon": 6,
+   "drivers": {
+    "ai": 0.8,
+    "robotics": 0.1,
+    "autonomy": 0.6,
+    "bio": 0.0,
+    "space": 1.0,
+    "energy": 0.5,
+    "quantum": 0.0,
+    "chain": 0.1
+   },
+   "trigger": "When thousands of AI computers circle the Earth, each with its own sun exposure, laser links and ground-contact windows, someone must decide which job runs on which module.",
+   "what": "Splits AI workloads between ground and orbital data centres and moves them as sunlight, link quality and hardware health change. Part air traffic controller, part cloud engineer, part energy trader.",
+   "day": "Sunlight is peaking over one orbital ring, so you shift a batch job there, hold back a latency-sensitive one, and reroute around a cluster that just flagged a radiation fault.",
+   "skills": [
+    "Distributed computing",
+    "Orbital mechanics basics",
+    "Energy-aware scheduling"
+   ],
+   "signals": [
+    {
+     "type": "market",
+     "who": "FCC / CNBC",
+     "claim": "The FCC approved SpaceX's proposal to put up to 1 million satellites into orbit as space-based data centres, a plan Amazon and others opposed.",
+     "url": "https://www.cnbc.com/2026/11/25/spacex-fcc-satellite-approval.html"
+    },
+    {
+     "type": "engineer",
+     "who": "Zhejiang Lab and ADA Space · New Space Economy",
+     "claim": "China's Three-Body Computing Constellation has 14 satellites, validated a 192-hour laser link and 10 AI models. ADA Space added eight liquid-cooled test satellites in October 2026.",
+     "url": "https://newspaceeconomy.ca/2026/11/04/orbital-data-center-market-landscape-2026/"
+    },
+    {
+     "type": "scientist",
+     "who": "StarMind research paper · arXiv",
+     "claim": "Researchers describing SpaceX's StarMind vision name joint task partitioning and cross-domain orchestration between orbit and ground as open research opportunities.",
+     "url": "https://arxiv.org/pdf/2610.26916"
+    }
+   ],
+   "scifi": [
+    {
+     "title": "The Three-Body Problem",
+     "year": 2008,
+     "kind": "book",
+     "echo": "A real Chinese orbital computing constellation is named after Liu Cixin's novel, whose plot turns on what a distributed intelligence can see and do."
+    },
+    {
+     "title": "The Last Question",
+     "year": 1956,
+     "kind": "book",
+     "echo": "Asimov's Multivac grows into one computer spread across space, and keeping such a mind running is a full-time job."
+    }
+   ],
+   "added": "2026-11-30",
+   "status": "new",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "horizon": 6
+    }
+   ]
+  },
+  {
+   "id": "agent-memory-steward",
+   "title": "Agent Memory Steward",
+   "sector": "ai",
+   "horizon": 3,
+   "drivers": {
+    "ai": 1.0,
+    "robotics": 0.0,
+    "autonomy": 0.5,
+    "bio": 0.0,
+    "space": 0.0,
+    "energy": 0.0,
+    "quantum": 0.0,
+    "chain": 0.2
+   },
+   "trigger": "When every AI agent remembers by default, companies need someone who decides what each agent may keep, for how long, and can prove the rest was forgotten.",
+   "what": "Sets memory rules for a company's AI agents: what is kept, who can read or correct it, when it expires, and how deletion is proven. Works across privacy, security and daily operations.",
+   "day": "A departing employee's project ends, so you scrub their notes from three agents, check the deletion trail, and block an agent from carrying a client secret into another team's work.",
+   "skills": [
+    "Data governance",
+    "Agent security",
+    "Plain-language policy writing"
+   ],
+   "signals": [
+    {
+     "type": "strategist",
+     "who": "Capgemini · expert perspective",
+     "claim": "Capgemini argues agent memory needs an owner and a lifecycle, and notes that OWASP now treats agent memory as a separate security surface.",
+     "url": "https://www.capgemini.com/insights/expert-perspectives/ai-never-forgets-are-you-sure-thats-a-feature/"
+    },
+    {
+     "type": "technologist",
+     "who": "NHIMG · provider feature review",
+     "claim": "As of mid-November 2026, ChatGPT, Claude, Gemini and Copilot all document memory features, with settings to view, delete or switch memory off.",
+     "url": "https://nhimg.org/ai-agent-memory-explained"
+    },
+    {
+     "type": "technologist",
+     "who": "MausBot · reading of Anthropic help page",
+     "claim": "MausBot's review says memory in Anthropic's Team and Enterprise plans starts switched on in most organisations created since October 31, 2026.",
+     "url": "https://mausbot.com/blog/ai-agent-memory-who-keeps-it"
+    }
+   ],
+   "scifi": [
+    {
+     "title": "Severance",
+     "year": 2022,
+     "kind": "series",
+     "echo": "Lumon splits workers' memories between office and home, a human version of scoping what an agent may carry across contexts."
+    },
+    {
+     "title": "Eternal Sunshine of the Spotless Mind",
+     "year": 2004,
+     "kind": "film",
+     "echo": "A company that deletes memories on request raises the same question: how do you prove something is really gone?"
+    }
+   ],
+   "added": "2026-11-30",
+   "status": "new",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "horizon": 3
+    }
+   ]
+  },
+  {
+   "id": "robotaxi-storm-caller",
+   "title": "Robotaxi Storm Caller",
+   "sector": "mobility",
+   "horizon": 3,
+   "drivers": {
+    "ai": 0.6,
+    "robotics": 0.2,
+    "autonomy": 1.0,
+    "bio": 0.0,
+    "space": 0.0,
+    "energy": 0.2,
+    "quantum": 0.0,
+    "chain": 0.0
+   },
+   "trigger": "When robotaxis run 24/7 in dozens of cities, every flood, fog bank and atmospheric river becomes a street-by-street decision on whether the fleet drives.",
+   "what": "A weather specialist inside a robotaxi operator who decides, district by district, when to pause, restrict or restart service. Works with city flood teams and the fleet's safety case.",
+   "day": "A storm line reaches the bay at 3 a.m., so you close two flood-prone underpasses, keep the hill routes open, and brief the morning crew on a staged restart.",
+   "skills": [
+    "Micro-weather forecasting",
+    "Fleet operations",
+    "Risk communication"
+   ],
+   "signals": [
+    {
+     "type": "market",
+     "who": "Waymo · explainx update",
+     "claim": "Waymo said on November 22, 2026 it would pause commercial Bay Area ride-hailing from November 23 for an atmospheric river, and was gradually resuming by November 26.",
+     "url": "https://explainx.ai/blog/waymo-california-dmv-freeway-ban-november-2026"
+    },
+    {
+     "type": "market",
+     "who": "Robotaxi Status Tracker · The Chargeport",
+     "claim": "Waymo's San Antonio service resumed on September 17, 2026 after a flood-related pause that began in April 2026.",
+     "url": "https://thechargeport.com/robotaxi-tracker"
+    },
+    {
+     "type": "analyst",
+     "who": "ARK Invest · Benzinga",
+     "claim": "ARK's base case for Tesla assumes 8.1 million robotaxis on the road by 2031.",
+     "url": "https://www.benzinga.com/markets/equities/26/10/62458813/tsla-stock-could-surge-nearly-1100-by-2031-cathie-woods-ark-invest-says-expects-tesla-spacex-merger-within-five-years"
+    }
+   ],
+   "scifi": [
+    {
+     "title": "Blade Runner",
+     "year": 1982,
+     "kind": "film",
+     "echo": "Perpetual rain over a city full of autonomous vehicles invites the question of who calls it when the weather is too dangerous."
+    },
+    {
+     "title": "Dune",
+     "year": 1965,
+     "kind": "book",
+     "echo": "Survival on Arrakis depends on reading storms before they hit, a craft the Fremen treat as a core skill."
+    }
+   ],
+   "added": "2026-11-30",
+   "status": "new",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "horizon": 3
+    }
+   ]
+  },
+  {
+   "id": "robot-site-induction-officer",
+   "title": "Robot Site Induction Officer",
+   "sector": "built",
+   "horizon": 4,
+   "drivers": {
+    "ai": 0.6,
+    "robotics": 1.0,
+    "autonomy": 0.7,
+    "bio": 0.0,
+    "space": 0.0,
+    "energy": 0.0,
+    "quantum": 0.0,
+    "chain": 0.1
+   },
+   "trigger": "When robots from several vendors arrive on the same building site, each needs an induction like a new worker: hazards, exclusion zones, who it answers to, and when it must stop.",
+   "what": "Runs safety induction for robots joining a construction site and signs them off against the site's hazard plan. Keeps a record of what each machine was told and tested on.",
+   "day": "A new cleaning-and-inspection robot arrives on level 4, so you map its no-go zones around live scaffolding, test its emergency stop with the crane crew, and log the sign-off.",
+   "skills": [
+    "Construction safety law",
+    "Robot testing",
+    "Site coordination"
+   ],
+   "signals": [
+    {
+     "type": "analyst",
+     "who": "Trent Cotney · Roofing Magazine",
+     "claim": "A construction lawyer writes that a contractor introducing autonomous robots must assess hazards from the machine itself and from its interaction with employees under OSHA rules.",
+     "url": "https://roofingmagazine.com/optimus-on-the-jobsite-humanoid-robots-and-the-next-generation-of-construction-risk/"
+    },
+    {
+     "type": "entrepreneur",
+     "who": "Autom Robotics · AGI Hunt",
+     "claim": "Autom Robotics launched Gatherer on November 28, a site robot that localises from the building model, works scheduled shifts between trades and flags deviations.",
+     "url": "https://agihunt.info/en/p/1a22074bcfe3f41c3294b44514c"
+    },
+    {
+     "type": "market",
+     "who": "Field AI · Kajima",
+     "claim": "Field AI announced on November 5, 2026 that Kajima is deploying robots with general-purpose autonomy software on construction sites at full scale.",
+     "url": "https://www.fieldai.com/news/kajima-full-scale-deployment-of-robots-with-general-purpose-autonomy-software-on-construction-sites"
+    }
+   ],
+   "scifi": [
+    {
+     "title": "All Systems Red (The Murderbot Diaries)",
+     "year": 2017,
+     "kind": "book",
+     "echo": "A SecUnit works under company contract, running risk assessments and safety briefings for a human team in a hazardous place."
+    },
+    {
+     "title": "Aliens",
+     "year": 1986,
+     "kind": "film",
+     "echo": "Colonial marines and their android Bishop follow a briefing and a chain of command before entering a dangerous site."
+    }
+   ],
+   "added": "2026-11-30",
+   "status": "new",
+   "history": [
+    {
+     "date": "2026-11-30",
+     "horizon": 4
     }
    ]
   }
