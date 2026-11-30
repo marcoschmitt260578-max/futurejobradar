@@ -1,7 +1,9 @@
 """Build the static Future Job Radar site into docs/.
 
 - docs/index.html      the magazine page (scripts/page_body.html wrapped in a full HTML document)
-- docs/jobs/<id>/      one share page per job with its own Open Graph preview (LinkedIn card)
+- docs/jobs/<id>/      one full, crawlable article per job (+ Open Graph card, schema.org JSON-LD)
+- docs/jobs/           index of all jobs; docs/<sector>/ and docs/for/<profession>/ landing pages
+- docs/llms.txt, llms-full.txt   plain-text guide for AI assistants and answer engines
 - docs/og/<id>.png     1200x630 share image per job, plus og/home.png
 - docs/sitemap.xml, robots.txt, CNAME
 
@@ -195,6 +197,73 @@ def head(title, desc, url, image):
 """
 
 
+ARTICLE_CSS = """<style>
+body{font-family:Newsreader,Georgia,serif;color:#f3eee3;font-size:19px;line-height:1.6}
+a{color:#f2c14e}
+.top{border-bottom:1px solid rgba(243,238,227,.14)}
+.top .in,.art,.foot2 .in{max-width:760px;margin:0 auto;padding:0 18px}
+.top .in{display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:26px;text-transform:uppercase;letter-spacing:.02em;color:#f3eee3;text-decoration:none}
+.brand b{color:#f2c14e}
+.top nav a{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a9afc6;text-decoration:none;margin-left:16px}
+.art{padding-top:36px;padding-bottom:64px}
+.kick{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#a9afc6}
+.kick i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+h1{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(46px,9vw,84px);line-height:.92;margin:14px 0 14px}
+h2{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;text-transform:uppercase;font-size:28px;letter-spacing:.02em;color:#f2c14e;margin:40px 0 8px}
+.dek{font-style:italic;font-size:24px;line-height:1.4;color:#d9d4c8;margin:0 0 18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.06em;color:#a9afc6;border-top:1px solid rgba(243,238,227,.14);border-bottom:1px solid rgba(243,238,227,.14);padding:12px 0;margin:22px 0}
+.facts b{color:#f3eee3;font-weight:600}
+ul.src{padding-left:20px}ul.src li{margin-bottom:10px}
+.who{font-family:'JetBrains Mono',monospace;font-size:13px;color:#a9afc6}
+.cta{display:inline-block;margin-top:30px;padding:14px 22px;border:1px solid #f2c14e;color:#0d1226;background:#f2c14e;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.list{list-style:none;padding:0}.list li{padding:14px 0;border-bottom:1px solid rgba(243,238,227,.1)}
+.list a{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:26px;text-transform:uppercase;text-decoration:none;color:#f3eee3}
+.list span{display:block;color:#a9afc6;font-size:17px}
+.tags a{display:inline-block;margin:0 8px 8px 0;padding:4px 10px;border:1px solid rgba(243,238,227,.28);text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:12px;color:#d9d4c8}
+.note{font-size:15px;color:#a9afc6;margin-top:40px}
+.top nav a{white-space:nowrap}
+@media(max-width:520px){.brand{font-size:20px}.top nav a{margin-left:10px;font-size:11px}}
+.foot2{border-top:1px solid rgba(243,238,227,.14);font-size:14px;color:#a9afc6;padding:18px 0 40px}
+</style>
+"""
+
+
+def jsonld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+
+
+PERSON = {"@type": "Person", "name": "Marco Schmitt", "url": "https://www.eventm.com",
+          "jobTitle": "Senior International Events Project Lead"}
+
+
+def article_page(title, desc, url, image, body, ld, nav_extra=""):
+    return (head(title, desc, url, image) + (web_fonts_css("/") or "") + ARTICLE_CSS + "".join(jsonld(x) for x in ld)
+            + f"""</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="/">Future Job <b>Radar</b></a>
+<nav><a href="/jobs/">All jobs</a><a href="/#radar-sec">Radar</a>{nav_extra}</nav></div></header>
+<main class="art">
+{body}
+</main>
+<footer class="foot2"><div class="in">Future Job Radar · Made with optimism by <a href="https://www.eventm.com">Marco Schmitt</a> ·
+Jobs that don't exist yet, built from real signals, science fiction and creative thinking. Not career advice. ·
+<a href="/privacy/">Privacy &amp; imprint</a></div></footer>
+</body>
+</html>
+""")
+
+
+def breadcrumbs(*items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+
+
+def job_li(j):
+    return (f'<li><a href="/jobs/{j["id"]}/">{e(j["title"])}</a>'
+            f'<span>~{year_of(j)} · {e(SECTOR.get(j["sector"], (j["sector"],))[0])} · {e(j["trigger"])}</span></li>')
+
+
 def main():
     ensure_fonts()
     data = json.loads((DOCS / "jobs.json").read_text())
@@ -216,8 +285,27 @@ def main():
         body = body.replace(l, "", 1)
     fonts = web_fonts_css("")
     font_head = fonts if fonts else "".join(l.strip() + "\n" for l in links)
+    profs = data["meta"].get("professions", [])
+    browse = ('<section class="band" id="browse"><div class="wrap"><div class="shead"><h2>Browse the radar</h2>'
+              f'<p>All {len(jobs)} future jobs as plain pages, by sector and by today\'s profession. <a href="jobs/">See the full list</a>.</p></div>'
+              '<p class="browse">' + " · ".join(f'<a href="{sid}/">{e(n)}</a>' for sid, (n, _) in SECTOR.items()
+                                                if any(j["sector"] == sid for j in jobs)) + '</p>'
+              '<p class="browse">What does your job become? ' + " · ".join(f'<a href="for/{p["id"]}/">{e(p["label"])}</a>' for p in profs) + '</p>'
+              '</div></section>\n'
+              '<style>.browse{line-height:2}.browse a{color:var(--paper,#f3eee3)}</style>\n')
+    body = body.replace("<footer>", browse + "<footer>", 1)
+    home_ld = [
+        {"@context": "https://schema.org", "@type": "WebSite", "name": "Future Job Radar", "alternateName": "Jobs that don't exist yet",
+         "url": SITE + "/", "description": desc, "inLanguage": "en", "author": PERSON, "publisher": PERSON},
+        {"@context": "https://schema.org", "@type": "Dataset", "name": "Future Job Radar: jobs that don't exist yet",
+         "description": f"{len(jobs)} speculative future jobs expected within 2 to 10 years, each with a sector, an arrival year, "
+                        "real sourced signals from analysts, scientists and entrepreneurs, and a science-fiction reference. Updated weekly.",
+         "url": SITE + "/", "creator": PERSON, "dateModified": data["meta"].get("lastScan", ""),
+         "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": True,
+         "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/jobs.json"}]},
+    ]
     page = (head("Future Job Radar · Jobs that don't exist yet", desc, SITE + "/", SITE + "/og/home.png")
-            + font_head + "</head>\n<body>\n" + body + "\n</body>\n</html>\n")
+            + font_head + "".join(jsonld(x) for x in home_ld) + "</head>\n<body>\n" + body + "\n</body>\n</html>\n")
     (DOCS / "index.html").write_text(page)
 
     # privacy & imprint
@@ -240,61 +328,148 @@ def main():
 <body>
 """ + legal + "\n</body>\n</html>\n")
 
-    # one share page per job
-    urls = [SITE + "/", SITE + "/privacy/"]
+    # one full article per job (crawlable without JavaScript)
+    urls = [(SITE + "/", data["meta"].get("lastScan", "")), (SITE + "/privacy/", ""), (SITE + "/jobs/", data["meta"].get("lastScan", ""))]
+    prof_of = {}
+    for p in profs:
+        for jid in p["jobs"]:
+            prof_of.setdefault(jid, []).append(p)
     for j in jobs:
         name, color = SECTOR.get(j["sector"], (j["sector"], GOLD))
         og_image(DOCS / "og" / f"{j['id']}.png", name, j["title"], j["trigger"], year_of(j), color)
         url = f"{SITE}/jobs/{j['id']}/"
-        urls.append(url)
-        title = f"{j['title']} · arrives ~{year_of(j)} · Future Job Radar"
+        lastmod = max([h.get("date", "") for h in j.get("history", [])] + [j.get("reviewed", ""), j.get("added", "")])
+        urls.append((url, lastmod))
+        title = f"{j['title']}: a future job arriving ~{year_of(j)} · Future Job Radar"
+        desc = f"{j['title']} ({name}, expected around {year_of(j)}): {j['what']}"
+        sig = "".join(f'<li>{e(s["claim"])} <span class="who">— {e(s["who"])}'
+                      + (f' · <a href="{e(s["url"])}" rel="nofollow noopener" target="_blank">source</a>' if s.get("url") else "")
+                      + "</span></li>" for s in j.get("signals", []))
+        fic = "".join(f'<li><b>{e(f["title"])}</b>' + (f' ({f["year"]}, {e(f.get("kind", ""))})' if f.get("year") else "")
+                      + f': {e(f["echo"])}</li>' for f in j.get("scifi", []))
+        skills = "".join(f"<li>{e(x)}</li>" for x in j.get("skills", []))
+        grows = prof_of.get(j["id"], [])
+        related = [r for r in jobs if r["sector"] == j["sector"] and r["id"] != j["id"]]
+        related = sorted(related, key=lambda r: abs(r["horizon"] - j["horizon"]))[:5]
+        body = f"""<p class="kick"><i style="background:{color}"></i><a href="/{j['sector']}/" style="color:inherit;text-decoration:none">{e(name)}</a> · Future job</p>
+<h1>{e(j['title'])}</h1>
+<p class="dek">{e(j['trigger'])}</p>
+<div class="facts"><span>Arrives <b>~{year_of(j)}</b></span><span>Horizon <b>{j['horizon']} years</b></span><span>Sector <b>{e(name)}</b></span><span>On the radar since <b>{e(j.get('added', ''))}</b></span></div>
+<h2>What the job is</h2>
+<p>{e(j['what'])}</p>
+<h2>A day on the job</h2>
+<p>{e(j['day'])}</p>
+{f'<h2>Skills you would need</h2><ul>{skills}</ul>' if skills else ''}
+<h2>Real signals behind it</h2>
+<ul class="src">{sig}</ul>
+{f'<h2>Science fiction saw it first</h2><ul>{fic}</ul>' if fic else ''}
+{('<h2>Grows out of today&#39;s jobs</h2><p class="tags">' + ''.join(f'<a href="/for/{p["id"]}/">{e(p["label"])}</a>' for p in grows) + '</p>') if grows else ''}
+{('<h2>More future jobs in ' + e(name) + '</h2><ul class="list">' + ''.join(job_li(r) for r in related) + '</ul>') if related else ''}
+<a class="cta" href="/#{j['id']}">See it on the live radar</a>
+<p class="note">How this job was made: real signals from analysts, scientists and entrepreneurs, combined with science fiction and creative thinking. A plausible job, not a prediction and not career advice.</p>"""
+        ld = [{"@context": "https://schema.org", "@type": "Occupation", "name": j["title"], "description": j["what"],
+               "occupationalCategory": name, "skills": ", ".join(j.get("skills", [])), "url": url,
+               "responsibilities": j["day"],
+               "mainEntityOfPage": {"@type": "WebPage", "@id": url, "datePublished": j.get("added", ""), "dateModified": lastmod,
+                                    "author": PERSON, "isPartOf": {"@type": "WebSite", "name": "Future Job Radar", "url": SITE + "/"}},
+               "estimatedSalary": None},
+              breadcrumbs(("Future Job Radar", SITE + "/"), (name, f"{SITE}/{j['sector']}/"), (j["title"], url))]
+        ld[0].pop("estimatedSalary")
         d = jobs_dir / j["id"]
         d.mkdir()
-        (d / "index.html").write_text(
-            head(title, j["trigger"] + " " + j["what"], url, f"{SITE}/og/{j['id']}.png")
-            + f"""<meta http-equiv="refresh" content="0; url=../../#{j['id']}">
-<script>location.replace('../../#{j['id']}')</script>
-</head>
-<body style="font-family:Georgia,serif;color:#f3eee3;padding:40px 16px;max-width:640px;margin:0 auto">
-<p style="font-family:monospace;color:#f2c14e;letter-spacing:.15em">{e(name.upper())}</p>
-<h1>{e(j['title'])}</h1>
-<p><em>{e(j['trigger'])}</em></p>
-<p>{e(j['what'])}</p>
-<p><a style="color:#f2c14e" href="../../#{j['id']}">Read the full story on the Future Job Radar</a></p>
-</body>
-</html>
-""")
+        (d / "index.html").write_text(article_page(title, desc, url, f"{SITE}/og/{j['id']}.png", body, ld))
 
-    # one share page per sector, e.g. /events/ (opens the radar filtered to that sector)
+    # index of all jobs, grouped by sector
+    groups = ""
     for sid, (sname, scol) in SECTOR.items():
-        sjobs = [j for j in jobs if j["sector"] == sid]
+        sj = sorted([j for j in jobs if j["sector"] == sid], key=lambda j: (j["horizon"], j["title"]))
+        if sj:
+            groups += f'<h2 id="{sid}"><a href="/{sid}/" style="color:inherit;text-decoration:none">{e(sname)}</a> <span class="who">({len(sj)})</span></h2><ul class="list">' + "".join(job_li(j) for j in sj) + "</ul>"
+    (jobs_dir / "index.html").write_text(article_page(
+        f"All {len(jobs)} future jobs that don't exist yet · Future Job Radar",
+        f"The complete list of {len(jobs)} future jobs on the Future Job Radar, by sector and arrival year: jobs technology could create in the next 2 to 10 years.",
+        SITE + "/jobs/", SITE + "/og/home.png",
+        f'<p class="kick">The complete index · updated {e(data["meta"].get("lastScan", ""))}</p><h1>All {len(jobs)} future jobs</h1>'
+        f'<p class="dek">Jobs that don&#39;t exist yet, sorted by sector and by how soon they could arrive.</p>{groups}',
+        [{"@context": "https://schema.org", "@type": "ItemList", "name": "Future jobs that don't exist yet", "numberOfItems": len(jobs),
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": j["title"], "url": f"{SITE}/jobs/{j['id']}/"} for i, j in enumerate(jobs)]}]))
+
+    # one landing page per sector, e.g. /events/
+    for sid, (sname, scol) in SECTOR.items():
+        sjobs = sorted([j for j in jobs if j["sector"] == sid], key=lambda j: (j["horizon"], j["title"]))
         if not sjobs:
             continue
         og_image(DOCS / "og" / f"sector-{sid}.png", "Future Job Radar", sname,
                  f"{len(sjobs)} jobs that don't exist yet. Part fact, part fiction, all imagination.", "", scol)
         url = f"{SITE}/{sid}/"
-        urls.append(url)
+        urls.append((url, data["meta"].get("lastScan", "")))
         sd = DOCS / sid
         if sd.exists():
             shutil.rmtree(sd)
         sd.mkdir()
-        title = f"{sname}: {len(sjobs)} jobs that don't exist yet · Future Job Radar"
-        (sd / "index.html").write_text(
-            head(title, "Future jobs in " + sname + ": " + ", ".join(j["title"] for j in sjobs[:6]) + " and more.", url, f"{SITE}/og/sector-{sid}.png")
-            + f"""<meta http-equiv="refresh" content="0; url=../#{sid}">
-<script>location.replace('../#{sid}')</script>
-</head>
-<body style="font-family:Georgia,serif;color:#f3eee3;padding:40px 16px;max-width:640px;margin:0 auto">
-<h1>{e(sname)}</h1>
-<ul>{''.join(f"<li>{e(j['title'])}</li>" for j in sjobs)}</ul>
-<p><a style="color:#f2c14e" href="../#{sid}">Open the Future Job Radar</a></p>
-</body>
-</html>
-""")
+        (sd / "index.html").write_text(article_page(
+            f"Future jobs in {sname}: {len(sjobs)} jobs that don't exist yet · Future Job Radar",
+            f"{len(sjobs)} future jobs in {sname} expected within 2 to 10 years, including " + ", ".join(j["title"] for j in sjobs[:5]) + ".",
+            url, f"{SITE}/og/sector-{sid}.png",
+            f'<p class="kick"><i style="background:{scol}"></i>Sector</p><h1>Future jobs in {e(sname)}</h1>'
+            f'<p class="dek">{len(sjobs)} jobs that don&#39;t exist yet, from the nearest to the most far-out.</p>'
+            f'<ul class="list">{"".join(job_li(j) for j in sjobs)}</ul><a class="cta" href="/#{sid}">Open this sector on the radar</a>',
+            [{"@context": "https://schema.org", "@type": "ItemList", "name": f"Future jobs in {sname}", "numberOfItems": len(sjobs),
+              "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": j["title"], "url": f"{SITE}/jobs/{j['id']}/"} for i, j in enumerate(sjobs)]},
+             breadcrumbs(("Future Job Radar", SITE + "/"), (sname, url))]))
+
+    # one landing page per profession: "what does my job become?"
+    byid = {j["id"]: j for j in jobs}
+    for_dir = DOCS / "for"
+    if for_dir.exists():
+        shutil.rmtree(for_dir)
+    for p in profs:
+        pj = sorted([byid[x] for x in p["jobs"] if x in byid], key=lambda j: (j["horizon"], j["title"]))
+        if not pj:
+            continue
+        url = f"{SITE}/for/{p['id']}/"
+        urls.append((url, data["meta"].get("lastScan", "")))
+        label = p["label"]
+        (for_dir / p["id"]).mkdir(parents=True)
+        (for_dir / p["id"] / "index.html").write_text(article_page(
+            f"{label}: {len(pj)} future jobs your work could grow into · Future Job Radar",
+            f"Your job today: {label}. These {len(pj)} jobs that don't exist yet could grow out of your profession in the next 2 to 10 years: "
+            + ", ".join(j["title"] for j in pj[:4]) + ".",
+            url, SITE + "/og/home.png",
+            f'<p class="kick">What does your job become?</p><h1>{e(label)}: what your job becomes</h1>'
+            f'<p class="dek">{len(pj)} jobs that don&#39;t exist yet, and could grow out of what you already do.</p>'
+            f'<ul class="list">{"".join(job_li(j) for j in pj)}</ul><a class="cta" href="/#yours">Try it on the radar</a>',
+            [{"@context": "https://schema.org", "@type": "ItemList", "name": f"Future jobs for {label}", "numberOfItems": len(pj),
+              "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": j["title"], "url": f"{SITE}/jobs/{j['id']}/"} for i, j in enumerate(pj)]},
+             breadcrumbs(("Future Job Radar", SITE + "/"), (label, url))]))
+
+    # plain-text guides for AI assistants (llms.txt convention)
+    meta = data["meta"]
+    intro = (f"# Future Job Radar\n\n> A public, weekly-updated radar of {len(jobs)} jobs that don't exist yet: jobs technology could create "
+             f"in the next 2 to 10 years. Each job combines real, sourced signals (analysts, scientists, entrepreneurs, market data) "
+             f"with a science-fiction reference. Created by Marco Schmitt (eventm.com). Last update: {meta.get('lastScan', '')}, scan #{meta.get('scanNumber', '')}.\n\n"
+             f"Thesis: {meta.get('thesis', '')}\nArrival years are estimates from base year {BASE_YEAR}, not predictions or career advice.\n\n")
+    llms = intro + "## Main pages\n\n" + f"- [All future jobs]({SITE}/jobs/): complete index by sector\n- [Raw data]({SITE}/jobs.json): JSON with every job, signal and source\n- [Full text for AI]({SITE}/llms-full.txt)\n\n## Sectors\n\n"
+    llms += "".join(f"- [{n}]({SITE}/{sid}/)\n" for sid, (n, _) in SECTOR.items() if any(j["sector"] == sid for j in jobs))
+    llms += "\n## Future jobs by today's profession\n\n" + "".join(f"- [{p['label']}]({SITE}/for/{p['id']}/)\n" for p in profs)
+    llms += "\n## Jobs\n\n" + "".join(f"- [{j['title']}]({SITE}/jobs/{j['id']}/): ~{year_of(j)}, {SECTOR.get(j['sector'], (j['sector'],))[0]}. {j['trigger']}\n" for j in jobs)
+    (DOCS / "llms.txt").write_text(llms)
+    full = intro
+    for j in sorted(jobs, key=lambda j: (j["sector"], j["horizon"])):
+        full += (f"## {j['title']}\n\nURL: {SITE}/jobs/{j['id']}/\nSector: {SECTOR.get(j['sector'], (j['sector'],))[0]} · Arrives ~{year_of(j)}\n\n"
+                 f"{j['trigger']} {j['what']}\n\nA day on the job: {j['day']}\n\n"
+                 + ("Skills: " + ", ".join(j.get("skills", [])) + "\n\n" if j.get("skills") else "")
+                 + "Signals:\n" + "".join(f"- {s['claim']} ({s['who']}{', ' + s['url'] if s.get('url') else ''})\n" for s in j.get("signals", []))
+                 + ("Science fiction: " + "; ".join(f"{f['title']}: {f['echo']}" for f in j.get("scifi", [])) + "\n" if j.get("scifi") else "") + "\n")
+    (DOCS / "llms-full.txt").write_text(full)
 
     (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                      + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
-    (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+                                      + "".join(f"<url><loc>{u}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>\n" for u, m in urls) + "</urlset>\n")
+    ai_bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot",
+               "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot", "Bingbot"]
+    (DOCS / "robots.txt").write_text("# Search engines and AI assistants are welcome here.\n"
+                                     + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ai_bots)
+                                     + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     (DOCS / "CNAME").write_text(DOMAIN + "\n")
     (DOCS / ".nojekyll").write_text("")
     print(f"Built {len(jobs)} job pages for {SITE}")
