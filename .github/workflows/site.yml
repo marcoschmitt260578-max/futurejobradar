@@ -55,6 +55,9 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://futurejobradar.com' }}
         run: python scripts/build_site.py
 
+      - name: IndexNow key file
+        run: python scripts/indexnow.py --write-key
+
       - name: Commit changes
         run: |
           git config user.name "future-job-radar-bot"
@@ -76,3 +79,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+
+      - name: Tell Bing & co. what changed (IndexNow)
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://futurejobradar.com' }}
+          INDEXNOW_ALL: ${{ github.event_name == 'push' }}
+        run: python3 scripts/indexnow.py
